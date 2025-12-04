@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe6f0, #ffd1e6);
+}
+
+
+.container {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #ff6fb3, #e91e63);
+  color: white;
+  padding: 20px;
+  border-radius: 0 25px 25px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 22px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.sidebar img.logo {
+  display: block;
+  margin-bottom: 15px;
+  max-width: 100px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.sidebar a {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+}
+
+
+.main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+header {
+  background-color: #ffffff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 26px;
+  color: #e91e63;
+}
+
+
+.welcome {
+  background-color: #fff0f6;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  color: #b71c4b;
+  font-weight: 500;
+  text-align: center;
+}
+
+
+.stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.card {
+  flex: 1;
+  min-width: 150px;
+  background: #ff77a9;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(233,30,99,0.3);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(233,30,99,0.4);
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+
+.table-section, .notifications {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ffb1c1;
+  text-align: left;
+  transition: background 0.3s;
+}
+
+th {
+  background-color: #e91e63;
+  color: white;
+}
+
+tr:hover {
+  background-color: #ffe6f0;
+}
+
+
+.notifications h2 {
+  margin-bottom: 10px;
+}
+
+.notifications p {
+  background-color: #fff0f6;
+  color: #c2185b;
+  padding: 12px;
+  border-left: 5px solid #e91e63;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+
+footer {
+  background-color: #e91e63;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-weight: 500;
+  border-radius: 12px 12px 0 0;
+}
+
+
+@media (max-width: 768px) {
+  .stats {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sidebar">
+    <img src="taskimage.png" alt="TaskManager Logo" class="logo">
+    <h2>Task Manager</h2>
+    <a href="mytask.html">Add Task</a>
+    <a href="schedule.html">Schedules</a>
+    <a href="profile.html">Profile</a>
+    <a href="visualization.html">Visualization</a>
+    <a href="product.html">Product</a>
+    <a href="article.html">Article</a>
+  </div>
+
+  <div class="main">
+    <header>
+      <h1>Welcome, Cuties!</h1>
+    </header>
+
+    <section class="welcome">
+      <p>Track Activities and Manage Schedules All in One Place.</p>
+    </section>
+
+    <section class="stats">
+      <div class="card">
+        <h3>My Tasks</h3>
+        <p>20</p>
+      </div>
+      <div class="card">
+        <h3>Schedule</h3>
+        <p>4</p>
+      </div>
+      <div class="card">
+        <h3>Categories</h3>
+        <p>6</p>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <h2>Upcoming Activities</h2>
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Activities</th>
+          <th>Place</th>
+        </tr>
+        <tr>
+          <td>December 19</td>
+          <td>08:00 AM</td>
+          <td>Library</td>
+          <td>Library Tengku Anis</td>
+        </tr>
+        <tr>
+          <td>December 20</td>
+          <td>10:00 AM</td>
+          <td>Cafe Hunting</td>
+          <td>Zuss Coffee</td>
+        </tr>
+        <tr>
+          <td>December 21</td>
+          <td>09:00 AM</td>
+          <td>Assignment</td>
+          <td>Suri Homes</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="notifications">
+      <h2>Notifications</h2>
+      <p>📌 Activities schedule updated later.</p>
+    </section>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Task Manager. All rights reserved.
+</footer>
+
+</body>
+</html>

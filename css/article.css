@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd0e1, #ffc1de);
+    margin: 0;
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    background: #ff77a9;
+    padding: 25px 15px;
+    min-height: 100vh;
+    box-shadow: 5px 0 20px rgba(255, 77, 145, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar .logo {
+    width: 100px;
+    margin-bottom: 15px;
+}
+
+.sidebar h2 {
+    color: #fff;
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.sidebar a {
+    width: 100%;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.sidebar a i {
+    font-size: 18px;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: #e91e63;
+    box-shadow: 0 3px 12px rgba(233,30,99,0.3);
+}
+
+.main-content {
+    flex: 1;
+    padding: 50px 30px;
+}
+
+.main-content h1 {
+    text-align: center;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 40px;
+    font-size: 32px;
+    text-shadow: 1px 1px 6px #ff77a9;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 77, 145, 0.3);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+}
+
+thead th {
+    background: #ff77a9;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px 12px 0 0;
+}
+
+tbody td {
+    background: #ffe6f0;
+    color: #e91e63;
+    padding: 12px;
+    border-bottom: 1px solid #ff77a9;
+}
+
+tbody tr:hover td {
+    background: #ff4f91;
+    color: #fff;
+    transition: 0.3s;
+}
+
+tbody tr {
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 0;
+    }
+    .sidebar a {
+        margin: 0;
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+    .main-content {
+        padding: 20px 15px;
+    }
+    h1 {
+        font-size: 26px;
+    }
+    table {
+        font-size: 13px;
+    }
+    thead th, tbody td {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Task – Task Manager</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f3f0f1ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #ff9ec9, #ff75b7);
+      color: white;
+      padding: 25px 20px;
+      box-shadow: 3px 0 12px rgba(255,0,120,0.3);
+      border-right: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 15px;
+      max-width: 90px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      font-size: 22px;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(255,255,255,0.7);
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      margin: 14px 0;
+      background: rgba(255,255,255,0.25);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: 0.25s ease;
+      box-shadow: 0 3px 8px rgba(255,0,120,0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .sidebar a:hover {
+      background: #fff;
+      color: #e9006b;
+      box-shadow: 0 0 15px rgba(255,150,200,0.9);
+      transform: translateX(10px) scale(1.05);
+    }
+
+    .sidebar a i {
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.9);
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      color: #333;
+    }
+
+    .main h1 {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 40px;
+      color: #e6007e;
+      text-shadow: 0 0 12px rgba(255,150,200,0.6);
+    }
+
+    .add-task {
+      background: #fff0f5;
+      padding: 30px 35px; 
+      border-radius: 30px;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      box-shadow: 0 3px 20px rgba(255,105,180,0.4);
+      border-left: 6px solid #ff2e93;
+    }
+
+    .add-task h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #e6007e;
+      font-weight: 700;
+    }
+
+    .add-task input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: 1px solid #ffc0dd;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+      transition: 0.25s;
+    }
+
+    .add-task input:focus {
+      border-color: #ff2e93;
+      box-shadow: 0 0 8px #ff75b7;
+      outline: none;
+    }
+
+    .add-task button {
+      width: 100%;
+      padding: 16px;
+      background: #ff2e93;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .add-task button:hover {
+      background: #e6007e;
+      box-shadow: 0 0 15px rgba(255,100,170,0.8);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffe6f2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255,0,140,0.2);
+      margin-top: 20px;
+      text-align: center;
+      table-layout: fixed;
+    }
+
+    th {
+      background: #ff75b7;
+      color: white;
+      padding: 14px;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 12px;
+      font-size: 14.5px;
+      transition: 0.3s;
+    }
+
+    tr:hover td {
+      background: #ff4fa3;
+      color: white;
+      box-shadow: 0 0 8px rgba(255,0,140,0.6);
+      transform: scale(1.02);
+    }
+
+    footer {
+      background-color: #ff75b7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      box-shadow: 0 -3px 10px rgba(255,0,140,0.3);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="sidebar">
+    <img src="taskimage.png" alt="Logo" class="logo">
+    <h2>Task Manager</h2>
+    <a href="mytask.html"><i class="fa-solid fa-plus"></i> Add Task</a>
+    <a href="schedule.html"><i class="fa-solid fa-calendar-days"></i> Schedules</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+    <a href="visualization.html"><i class="fa-solid fa-plus"></i> Visualization</a>
+    <a href="product.html"><i class="fa-solid fa-mug-saucer"></i> Product</a>
+    <a href="article.html"><i class="fa-solid fa-book"></i> Article</a>
+  </div>
+
+  <div class="main">
+
+    <div class="add-task">
+      <h2>Add Task</h2>
+      <form id="taskForm">
+        <input type="text" id="taskName" placeholder="Activity" required>
+        <input type="text" id="taskDate" placeholder="Date" required>
+        <input type="time" id="taskTime" required>
+        <input type="text" id="taskPlace" placeholder="Place" required>
+        <input type="text" id="taskCategories" placeholder="Categories" required>
+        <button type="submit">Add Task</button>
+      </form>
+    </div>
+
+    <h1>Task List</h1>
+
+    <table id="taskTable">
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Place</th>
+          <th>Categories</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Reading</td><td>12 December</td><td>10:00am</td><td>Bedroom</td><td>Read</td></tr>
+        <tr><td>Office report</td><td>12 December</td><td>12:00pm</td><td>Meeting Room</td><td>Office</td></tr>
+        <tr><td>Prepare Notes</td><td>12 December</td><td>9:30am</td><td>Meeting Room 1</td><td>Study</td></tr>
+        <tr><td>Team Briefing</td><td>12 December</td><td>10:00am</td><td>Office</td><td>Office</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('taskForm');
+  const tableBody = document.querySelector('#taskTable tbody');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('taskName').value;
+    const date = document.getElementById('taskDate').value;
+    const time = document.getElementById('taskTime').value;
+    const place = document.getElementById('taskPlace').value;
+    const categories = document.getElementById('taskCategories').value;
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${name}</td>
+      <td>${date}</td>
+      <td>${time}</td>
+      <td>${place}</td>
+      <td>${categories}</td>
+    `;
+
+    tableBody.appendChild(row);
+    form.reset();
+  });
+</script>
+
+<footer>
+  &copy; 2025 Task Manager. All rights reserved.
+</footer>
+
+</body>
+</html>

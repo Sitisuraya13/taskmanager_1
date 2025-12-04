@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager Visualizations - Glam Pink</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffd1e6);
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background-color: #ff77a9;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 5px 0 20px rgba(255,77,145,0.3);
+}
+
+.sidebar .logo {
+    width: 100px;
+    margin-bottom: 15px;
+}
+
+.sidebar h2 {
+    color: #fff;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar a {
+    width: 100%;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.sidebar a i {
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: linear-gradient(135deg, #ff4f91, #e91e63);
+    box-shadow: 0 0 15px rgba(233,30,99,0.5);
+    transform: translateX(5px);
+}
+
+.sidebar a.active {
+    background: #e91e63;
+    box-shadow: 0 0 15px rgba(233,30,99,0.6);
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 50px 30px;
+}
+
+h2.page-title {
+    text-align: center;
+    color: #e91e63;
+    background: #ffe6f0;
+    padding: 12px;
+    border-radius: 12px;
+    width: fit-content;
+    margin: 30px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.chart-container {
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(233,30,99,0.2);
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 10px;
+    }
+
+    .sidebar h2, .sidebar .logo {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    h2.page-title {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <img src="taskimage.png" alt="Logo" class="logo">
+    <h2>Task Manager</h2>
+    <a href="mytask.html"><i class="fa-solid fa-plus"></i> Add Task</a>
+    <a href="schedule.html"><i class="fa-solid fa-calendar-days"></i> Schedules</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+    <a href="visualization.html" class="active"><i class="fa-solid fa-chart-line"></i> Visualization</a>
+    <a href="product.html"><i class="fa-solid fa-mug-saucer"></i> Product</a>
+    <a href="article.html"><i class="fa-solid fa-book"></i> Articles</a>
+</div>
+
+<div class="main-content">
+    <h2 class="page-title">📊 Graph Bar</h2>
+    <div class="chart-container">
+        <canvas id="myChart" width="600" height="400"></canvas>
+    </div>
+
+    <h2 class="page-title">📱 Device Usage for Task Manager Apps</h2>
+    <div class="chart-container">
+        <canvas id="pieChart" width="600" height="400"></canvas>
+    </div>
+</div>
+
+<script>
+const dataBar = {
+  labels: ['Notion', 'Todoist', 'Microsoft To Do'],
+  datasets: [{
+    label: 'User Percentage (%)',
+    data: [65, 45, 30],
+    backgroundColor: ['#ff77a9', '#ff4f91', '#e91e63'],
+    borderColor: ['#e91e63', '#c2185b', '#ad1457'],
+    borderWidth: 2,
+    borderRadius: 8,
+  }]
+};
+
+const configBar = {
+  type: 'bar',
+  data: dataBar,
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { stepSize: 10 },
+        grid: { color: '#ffd1e6' }
+      },
+      x: { grid: { color: '#ffd1e6' } }
+    }
+  }
+};
+
+new Chart(document.getElementById('myChart'), configBar);
+
+const dataPie = {
+  labels: ['Students', 'Employee', 'Freelancer'],
+  datasets: [{
+    label: 'Usage',
+    data: [50, 200, 300],
+    backgroundColor: ['#ff77a9', '#ff4f91', '#e91e63'],
+    hoverOffset: 8,
+    borderRadius: 8
+  }]
+};
+
+const configPie = {
+  type: 'pie',
+  data: dataPie,
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom' } }
+  }
+};
+
+new Chart(document.getElementById('pieChart'), configPie);
+</script>
+
+</body>
+</html>

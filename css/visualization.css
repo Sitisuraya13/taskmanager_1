@@ -1,0 +1,116 @@
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffd1de);
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background-color: #ff77a9;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 5px 0 20px rgba(255,77,145,0.3);
+}
+
+.sidebar .logo {
+    width: 100px;
+    margin-bottom: 15px;
+}
+
+.sidebar h2 {
+    color: #fff;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar a {
+    width: 100%;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.sidebar a i {
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: linear-gradient(135deg, #ff4f91, #e91e63);
+    box-shadow: 0 0 15px rgba(233,30,99,0.5);
+    transform: translateX(5px);
+}
+
+.sidebar a.active {
+    background: #e91e63;
+    box-shadow: 0 0 15px rgba(233,30,99,0.6);
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 50px 30px;
+}
+
+h2.page-title {
+    text-align: center;
+    color: #e91e63;
+    background: #ffe6f0;
+    padding: 12px;
+    border-radius: 12px;
+    width: fit-content;
+    margin: 30px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.chart-container {
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(233,30,99,0.2);
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 10px;
+    }
+
+    .sidebar h2, .sidebar .logo {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    h2.page-title {
+        font-size: 26px;
+    }
+}
